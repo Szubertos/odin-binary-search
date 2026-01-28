@@ -8,6 +8,12 @@ class Node {
     }
 }
 
+class Tree {
+    constructor (root) {
+        this.root = root;
+    }
+}
+
 const prettyPrint = (node, prefix = '', isLeft = true) => {
   if (node === null) {
     return;
