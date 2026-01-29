@@ -48,15 +48,67 @@ class Tree {
 
         }
     }
+
+    connectToParent = function(childNode, deletedNodeValue, treeNode = this.root) {
+        if (treeNode.left.root == deletedNodeValue) {
+            treeNode.left = childNode;
+            return true;
+        } else  if (treeNode.right.root == deletedNodeValue) {
+            treeNode.right = childNode;
+            return true;
+        } else {
+            if (treeNode.root < value) {
+                return this.connectToParent(childNode, deletedNodeValue, treeNode.right);
+            } else {
+                return this.connectToParent(childNode, deletedNodeValue, treeNode.left);
+            }
+            
+        }
+    }
+
+    findClosestValueNode = function(value, originalNode, treeNode = this.root) {
+        if (treeNode != originalNode) {
+            if (value == treeNode.root) {
+                return treeNode;
+            }
+
+            if (treeNode.root > value && treeNode.left != null && Math.abs(treeNode.left.root - value) < Math.abs(treeNode.root - value)) {
+                return this.findClosestValueNode(value, originalNode, treeNode.left);
+            } else if (treeNode.right != null && Math.abs(treeNode.right.root - value) < Math.abs(treeNode.root - value)) {
+                return this.findClosestValueNode(value, originalNode, treeNode.right);
+            } else {
+                return treeNode;
+            }
+        } else {
+            if (treeNode.root > value && treeNode.left != null) {
+                return this.findClosestValueNode(value, originalNode, treeNode.left);
+            } else if (treeNode.right != null) {
+                return this.findClosestValueNode(value, originalNode, treeNode.right);
+            } else {
+                return treeNode;
+            }
+        }
+
+    }
+
+    changeNodeValue = function(value, closest = 0,){
+        //know what node to delete
+        //look for value closest to deleted node
+        //save closest value
+        //delete node with that value
+        //change value of a node with want to delete, to value of a node just deleted
+    }
     deleteItem = function (value, treeNode = this.root) {
         if (treeNode.root == value) {
             //delete node
+            console.log(this.findClosestValueNode(value, treeNode));
+            console.log("^L");
             if (treeNode.left == null && treeNode.right == null) {
-                this.deleteParentConnection(value, this.root);
-            } else if (treeNode.left == null) {
-                
-            } else if (treeNode.right == null) {
-
+                return this.deleteParentConnection(value, this.root);
+            } else if (treeNode.left == null) { //if one branch is null and the other connected
+                return this.connectToParent(treeNode.right, value);
+            } else if (treeNode.right == null) { //if one branch is null and the other connected
+                return this.connectToParent(treeNode.left, value);
             } else {
 
             }
@@ -97,5 +149,5 @@ newArr.sort(function(a, b){return a - b});
 const tree = new Tree(buildTree(newArr));
 tree.insert(17);
 tree.insert(2);
-tree.deleteItem(6345);
+tree.deleteItem(23);
 console.log(prettyPrint(tree.root));
