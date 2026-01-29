@@ -12,6 +12,36 @@ class Tree {
     constructor (root) {
         this.root = root;
     }
+
+    insert = function(value, treeNode = this.root) {
+        if (value > treeNode.root) {
+            if(treeNode.right == null) {
+                let node = new Node(value);
+                treeNode.right = node;
+                return true;
+            } else {
+                return this.insert(value, treeNode.right);
+            }
+        } else {
+            if(treeNode.left == null) {
+                let node = new Node(value);
+                treeNode.left = node;
+                return true;
+            } else {
+                return this.insert(value, treeNode.left);
+            }
+        }
+    }
+
+    deleteItem = function (value, treeNode = this.root) {
+        if (treeNode.root == value) {
+            //delete node
+        } else if (treeNode.root < value) {
+            return deleteItem(value, )
+        } else {
+
+        }
+    }
 }
 
 const buildTree = function(arr, start = 0, end = arr.length-1) {
@@ -23,25 +53,7 @@ const buildTree = function(arr, start = 0, end = arr.length-1) {
     return rootNode;
 }
 
-const insert = function(value, treeNode) {
-    if (value > treeNode.root) {
-        if(treeNode.right == null) {
-            let node = new Node(value);
-            treeNode.right = node;
-            return true;
-        } else {
-            return insert(value, treeNode.right);
-        }
-    } else {
-        if(treeNode.left == null) {
-            let node = new Node(value);
-            treeNode.left = node;
-            return true;
-        } else {
-            return insert(value, treeNode.left);
-        }
-    }
-}
+
 
 const prettyPrint = (node, prefix = '', isLeft = true) => {
   if (node === null) {
@@ -60,6 +72,6 @@ let newArr = [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324];
 newArr.sort(function(a, b){return a - b});
 const tree = new Tree(buildTree(newArr));
 console.log(prettyPrint(tree.root));
-insert(17, tree.root);
-insert(2, tree.root);
+tree.insert(17);
+tree.insert(2);
 console.log(prettyPrint(tree.root));
