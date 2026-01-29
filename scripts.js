@@ -32,14 +32,38 @@ class Tree {
             }
         }
     }
+    deleteParentConnection = function(value, treeNode = this.root){
+        if (treeNode.left.root == value) {
+            treeNode.left = null;
+            return true;
+        } else if (treeNode.right.root == value) {
+            treeNode.right = null;
+            return true;
+        } else {
+            if (treeNode.root < value) {
+                this.deleteParentConnection(value, treeNode.right);
+            } else {
+                this.deleteParentConnection(value, treeNode.left);
+            }
 
+        }
+    }
     deleteItem = function (value, treeNode = this.root) {
         if (treeNode.root == value) {
             //delete node
-        } else if (treeNode.root < value) {
-            return deleteItem(value, )
-        } else {
+            if (treeNode.left == null && treeNode.right == null) {
+                this.deleteParentConnection(value, this.root);
+            } else if (treeNode.left == null) {
+                
+            } else if (treeNode.right == null) {
 
+            } else {
+
+            }
+        } else if (treeNode.root < value) {
+            return this.deleteItem(value, treeNode.right);
+        } else {
+            return this.deleteItem(value, treeNode.left);
         }
     }
 }
@@ -71,7 +95,7 @@ const prettyPrint = (node, prefix = '', isLeft = true) => {
 let newArr = [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324];
 newArr.sort(function(a, b){return a - b});
 const tree = new Tree(buildTree(newArr));
-console.log(prettyPrint(tree.root));
 tree.insert(17);
 tree.insert(2);
+tree.deleteItem(6345);
 console.log(prettyPrint(tree.root));
