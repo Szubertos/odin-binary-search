@@ -1,5 +1,3 @@
-console.log("hello");
-
 class Node {
     constructor (root) {
         this.root = root;
@@ -80,17 +78,12 @@ class Tree {
         //save closest value
         closest = this.findClosestValueNode(node.right);
         //delete node with that value
-        console.log(this.root);
-        console.log(closest);
-        console.log("///////////");
         this.deleteItem(closest, this.root);
         //change value of a node with want to delete, to value of a node just deleted
         node.root = closest;
     }
 
     deleteItem = function (value, treeNode = this.root) {
-        console.log(treeNode);
-        console.log("---");
         if (treeNode.root == value) {
             //delete node
             if (treeNode.left == null && treeNode.right == null) {
@@ -100,14 +93,65 @@ class Tree {
             } else if (treeNode.right == null) { //if one branch is null and the other connected
                 return this.connectToParent(treeNode.left, value);
             } else {
-                console.log(this.findClosestValueNode(treeNode.right));
-                console.log("^L");
                 return this.changeNodeValue(treeNode);
             }
         } else if (treeNode.root < value) {
             return this.deleteItem(value, treeNode.right);
         } else {
             return this.deleteItem(value, treeNode.left);
+        }
+    }
+
+    printNode = function (treeNode) {
+        console.log(treeNode.root);
+    }
+
+    levelOrderForEach = function (callback, treeNode = this.root) {       
+        /*if (treeNode == null) {
+            return false;
+        } else {
+            callback(treeNode.root);
+            const a = this.levelOrderForEach(callback, treeNode.left);
+            const b = this.levelOrderForEach(callback, treeNode.right);
+            return a, b;
+        }*/
+        
+        let cont = true;
+        let arr=[];
+        arr.push(this.root);
+        let currentLevel=[];
+        currentLevel[0] = this.root;
+        let nextLevel=[];
+
+        while(cont) {
+            for (let i=0; i<currentLevel.length; i++) {
+                if (currentLevel[i].left != null) {
+                    arr.push(currentLevel[i].left);
+                    nextLevel.push(currentLevel[i].left);
+                }
+                if (currentLevel[i].right != null) {
+                    arr.push(currentLevel[i].right);
+                    nextLevel.push(currentLevel[i].right);
+                }
+            }
+            if (currentLevel.length == 0) {
+                cont = false;
+            }
+            currentLevel = nextLevel;
+            nextLevel = [];
+        }
+        for (let i=0; i<arr.length; i++) {
+            callback(arr[i]);
+        }
+    }
+
+    preOrderForEach = function(callback, treeNode = this.root) {
+        callback(treeNode);
+        if (treeNode.left != null) {
+            this.preOrderForEach(callback, treeNode.left);
+        };
+        if (treeNode.right != null) {
+            this.preOrderForEach(callback, treeNode.right);
         }
     }
 }
@@ -139,8 +183,8 @@ const prettyPrint = (node, prefix = '', isLeft = true) => {
 let newArr = [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324];
 newArr.sort(function(a, b){return a - b});
 const tree = new Tree(buildTree(newArr));
-console.log(tree.root);
 tree.insert(17);
 tree.insert(2);
 tree.deleteItem(23);
-console.log(prettyPrint(tree.root));
+prettyPrint(tree.root);
+tree.preOrderForEach(tree.printNode);
