@@ -154,6 +154,47 @@ class Tree {
             this.preOrderForEach(callback, treeNode.right);
         }
     }
+
+    inOrderForEach = function(callback, treeNode = this.root) {
+        if (treeNode.left != null) {
+            this.preOrderForEach(callback, treeNode.left);
+        };
+        callback(treeNode);
+        if (treeNode.right != null) {
+            this.preOrderForEach(callback, treeNode.right);
+        }
+    }
+
+    postOrderForEach = function(callback, treeNode = this.root) {  
+        if (treeNode.left != null) {
+            this.preOrderForEach(callback, treeNode.left);
+        };
+        if (treeNode.right != null) {
+            this.preOrderForEach(callback, treeNode.right);
+        }
+        callback(treeNode);
+    }
+
+    height = function(value, index = 0, treeNode=this.root) {
+        if (value == treeNode.root) {
+            return index;
+        } else {
+            index++;
+            if (treeNode.left != null && treeNode.left != undefined) {
+                let a = this.height(value, index, treeNode.left);
+                if (a>0) {
+                    return a;
+                }
+            }
+
+            if (treeNode.right != null && treeNode.right != undefined) {
+                let b = this.height(value, index, treeNode.right);
+                if (b>0) {
+                    return b;
+                }
+            }
+        }
+    }
 }
 
 const buildTree = function(arr, start = 0, end = arr.length-1) {
@@ -187,4 +228,4 @@ tree.insert(17);
 tree.insert(2);
 tree.deleteItem(23);
 prettyPrint(tree.root);
-tree.preOrderForEach(tree.printNode);
+console.log(tree.height(6345));
