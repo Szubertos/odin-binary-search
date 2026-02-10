@@ -55,7 +55,7 @@ class Tree {
             treeNode.right = childNode;
             return true;
         } else {
-            if (treeNode.root < value) {
+            if (treeNode.root < deletedNodeValue) {
                 return this.connectToParent(childNode, deletedNodeValue, treeNode.right);
             } else {
                 return this.connectToParent(childNode, deletedNodeValue, treeNode.left);
@@ -106,7 +106,10 @@ class Tree {
         console.log(treeNode.root);
     }
 
-    levelOrderForEach = function (callback, treeNode = this.root) {       
+    levelOrderForEach = function (callback, treeNode = this.root) {  
+        if (callback == null || callback == undefined) {
+            throw Error;
+        }     
         /*if (treeNode == null) {
             return false;
         } else {
@@ -146,6 +149,9 @@ class Tree {
     }
 
     preOrderForEach = function(callback, treeNode = this.root) {
+        if (callback == null || callback == undefined) {
+            throw Error;
+        }
         callback(treeNode);
         if (treeNode.left != null) {
             this.preOrderForEach(callback, treeNode.left);
@@ -156,6 +162,9 @@ class Tree {
     }
 
     inOrderForEach = function(callback, treeNode = this.root) {
+        if (callback == null || callback == undefined) {
+            throw Error;
+        }
         if (treeNode.left != null) {
             this.preOrderForEach(callback, treeNode.left);
         };
@@ -166,6 +175,9 @@ class Tree {
     }
 
     postOrderForEach = function(callback, treeNode = this.root) {  
+        if (callback == null || callback == undefined) {
+            throw Error;
+        }
         if (treeNode.left != null) {
             this.preOrderForEach(callback, treeNode.left);
         };
@@ -174,25 +186,102 @@ class Tree {
         }
         callback(treeNode);
     }
+    calcHeight = function(treeNode, index = 0){
+        if (treeNode.left == null && treeNode.right == null) {
+            return index;
+        } else {
+            index++;
+            let a = 0;
+            let b = 0;
+            if (treeNode.left != null) {
+                console.log(index + " -------- " + treeNode.left.root);
+                a = this.calcHeight(treeNode.left, index);
+                console.log(a);
+            }
+            if (treeNode.right != null) {
+                console.log(index + " -------- " + treeNode.right.root);
+                b = this.calcHeight(treeNode.right, index);
+                console.log(b);
+            }
+            if (a>b) {
+                return a;
+            } else {
+                return b;
+            }
+        }
+    };
 
-    height = function(value, index = 0, treeNode=this.root) {
+    height = function(value, treeNode = this.root) {
+        if (value == treeNode.root) {
+            console.log(treeNode);
+            console.log("calcheight");
+            return this.calcHeight(treeNode);
+        } else {
+            let a = 0;
+            let b = 0;
+            if (treeNode.left != null && treeNode.left != undefined) {
+                a = this.height(value, treeNode.left);                
+            }
+
+            if (treeNode.right != null && treeNode.right != undefined) {
+                b = this.height(value, treeNode.right);
+            }
+            if (a>b) {
+                return a;
+            } else {
+                return b;
+            }
+        }
+    }
+
+    depth = function(value, index = 0, treeNode=this.root) {
         if (value == treeNode.root) {
             return index;
         } else {
             index++;
             if (treeNode.left != null && treeNode.left != undefined) {
-                let a = this.height(value, index, treeNode.left);
+                let a = this.depth(value, index, treeNode.left);
                 if (a>0) {
                     return a;
                 }
             }
 
             if (treeNode.right != null && treeNode.right != undefined) {
-                let b = this.height(value, index, treeNode.right);
+                let b = this.depth(value, index, treeNode.right);
                 if (b>0) {
                     return b;
                 }
             }
+        }
+    }
+    isBalanced = function() {
+        let arr = this.isBalancedSearch();
+        if (arr.length < 1) {
+            return false;
+        }
+        let a = arr[0];
+        for (let i=0; i<arr.length; i++) {
+            if (a != arr[i]) {
+                return false;
+            }
+        }
+        return true;
+    }
+    isBalancedSearch = function(treeNode = this.root, index = 0, arr=[]){
+        if (treeNode.left == null && treeNode.right == null) {
+            arr.push(index);
+            return arr;
+        } else {
+            index++;
+            let a = 0;
+            let b = 0;
+            if (treeNode.left != null) {
+                a = this.isBalancedSearch(treeNode.left, index, arr);
+            }
+            if (treeNode.right != null) {
+                b = this.isBalancedSearch(treeNode.right, index, arr);
+            }
+            return a, b;
         }
     }
 }
@@ -221,11 +310,8 @@ const prettyPrint = (node, prefix = '', isLeft = true) => {
   }
 };
 
-let newArr = [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324];
+let newArr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 newArr.sort(function(a, b){return a - b});
 const tree = new Tree(buildTree(newArr));
-tree.insert(17);
-tree.insert(2);
-tree.deleteItem(23);
 prettyPrint(tree.root);
-console.log(tree.height(6345));
+console.log(tree.isBalanced());
