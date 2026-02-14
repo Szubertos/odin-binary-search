@@ -284,6 +284,30 @@ class Tree {
             return a, b;
         }
     }
+
+    buildTree = function(arr, start = 0, end = arr.length-1) {
+        if (start > end) return null;
+        let mid = start + Math.floor((end - start) / 2);
+        const rootNode = new Node(arr[mid]);
+        rootNode.left = buildTree(arr, start, mid -1);
+        rootNode.right = buildTree(arr, mid+1, end);
+        return rootNode;
+}
+
+    rebalance = function(treeNode = this.root, newArr=[]) {
+        if (treeNode.root != null) {
+            newArr.push(treeNode.root);
+        }
+        if (treeNode.left != null) {
+            this.rebalance(treeNode.left, newArr);
+        }
+        if (treeNode.right != null) {
+            this.rebalance(treeNode.right, newArr);
+        }
+        const newTree = new Tree(this.buildTree(newArr));
+        this.root = newTree.root;
+        return true;
+    }
 }
 
 const buildTree = function(arr, start = 0, end = arr.length-1) {
@@ -310,8 +334,28 @@ const prettyPrint = (node, prefix = '', isLeft = true) => {
   }
 };
 
-let newArr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+
+const randomNumberArray = function(maxnumber, quantity) {
+    arr = [];
+    for (let i=0; i < quantity; i++) {
+        arr.push(Math.floor(Math.random()*maxnumber));
+    }
+    return arr;
+}
+let newArr = randomNumberArray(100, 24);
 newArr.sort(function(a, b){return a - b});
 const tree = new Tree(buildTree(newArr));
-prettyPrint(tree.root);
 console.log(tree.isBalanced());
+tree.preOrderForEach(tree.printNode);
+tree.inOrderForEach(tree.printNode);
+tree.postOrderForEach(tree.printNode);
+tree.insert(134);
+tree.insert(167);
+tree.insert(189);
+tree.insert(195);
+console.log(tree.isBalanced());
+tree.rebalance();
+console.log(tree.isBalanced());
+tree.preOrderForEach(tree.printNode);
+tree.inOrderForEach(tree.printNode);
+tree.postOrderForEach(tree.printNode);
