@@ -31,20 +31,27 @@ class Tree {
         }
     }
     deleteParentConnection = function(value, treeNode = this.root){
-        if (treeNode.left.root == value) {
-            treeNode.left = null;
-            return true;
-        } else if (treeNode.right.root == value) {
+        if (treeNode.left != null) {
+            if (treeNode.left.root == value) {
+                treeNode.left = null;
+                return true;
+            }
+        }
+
+
+        if (treeNode.right != null) {
+            if (treeNode.right.root == value) {
             treeNode.right = null;
             return true;
-        } else {
-            if (treeNode.root < value) {
-                this.deleteParentConnection(value, treeNode.right);
-            } else {
-                this.deleteParentConnection(value, treeNode.left);
-            }
-
         }
+    }
+
+        if (treeNode.root < value) {
+            this.deleteParentConnection(value, treeNode.right);
+        } else {
+            this.deleteParentConnection(value, treeNode.left);
+        }
+
     }
 
     connectToParent = function(childNode, deletedNodeValue, treeNode = this.root) {
@@ -84,23 +91,25 @@ class Tree {
     }
 
     deleteItem = function (value, treeNode = this.root) {
-        if (treeNode.root == value) {
-            //delete node
-            if (treeNode.left == null && treeNode.right == null) {
-                return this.deleteParentConnection(value, this.root);
-            } else if (treeNode.left == null) { //if one branch is null and the other connected
-                return this.connectToParent(treeNode.right, value);
-            } else if (treeNode.right == null) { //if one branch is null and the other connected
-                return this.connectToParent(treeNode.left, value);
+        if (treeNode != null) {
+            if (treeNode.root == value) {
+                //delete node
+                if (treeNode.left == null && treeNode.right == null) {
+                    return this.deleteParentConnection(value, this.root);
+                } else if (treeNode.left == null) { //if one branch is null and the other connected
+                    return this.connectToParent(treeNode.right, value);
+                } else if (treeNode.right == null) { //if one branch is null and the other connected
+                    return this.connectToParent(treeNode.left, value);
+                } else {
+                    return this.changeNodeValue(treeNode);
+                }
+            } else if (treeNode.root < value) {
+                return this.deleteItem(value, treeNode.right);
             } else {
-                return this.changeNodeValue(treeNode);
+                return this.deleteItem(value, treeNode.left);
             }
-        } else if (treeNode.root < value) {
-            return this.deleteItem(value, treeNode.right);
-        } else {
-            return this.deleteItem(value, treeNode.left);
         }
-    }
+}
 
     printNode = function (treeNode) {
         console.log(treeNode.root);
@@ -346,16 +355,19 @@ let newArr = randomNumberArray(100, 24);
 newArr.sort(function(a, b){return a - b});
 const tree = new Tree(buildTree(newArr));
 console.log(tree.isBalanced());
-tree.preOrderForEach(tree.printNode);
-tree.inOrderForEach(tree.printNode);
-tree.postOrderForEach(tree.printNode);
+///tree.preOrderForEach(tree.printNode);
+///tree.inOrderForEach(tree.printNode);
+///tree.postOrderForEach(tree.printNode);
 tree.insert(134);
 tree.insert(167);
 tree.insert(189);
 tree.insert(195);
+tree.deleteItem(195);
+tree.deleteItem(98);
 console.log(tree.isBalanced());
 tree.rebalance();
 console.log(tree.isBalanced());
-tree.preOrderForEach(tree.printNode);
-tree.inOrderForEach(tree.printNode);
-tree.postOrderForEach(tree.printNode);
+///tree.preOrderForEach(tree.printNode);
+///tree.inOrderForEach(tree.printNode);
+///tree.postOrderForEach(tree.printNode);
+prettyPrint(tree.root);
